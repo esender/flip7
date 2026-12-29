@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Счёт Flip 7</title>
+<meta name="description" content="Счётчик очков для карточной игры Flip 7 на пятерых.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#0b4a52;--deep:#07363d;--ink:#0c2529;--hot:#ff5a3c;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Dela Gothic One",Rubik,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;border-radius:10px;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+dialog :focus-visible{outline-color:var(--ink);outline-offset:2px}
+.wrap{max-width:760px;margin:auto;padding-inline:16px}
+.act{background:var(--hot);color:#1d0803;font-weight:700;padding:12px 20px}
+.ghost{background:#ffffff22;padding:10px 16px;font-weight:500}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{overflow:hidden}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:112px}
+h1{font-size:32px}#round{margin:6px 0 0}
+.fan{position:relative;width:130px;height:112px;flex:none}
+.fan i{position:absolute;left:46px;top:26px;width:46px;height:66px;border-radius:7px;background:#fff;color:var(--ink);box-shadow:-2px 2px 0 #07363d;font:20px/1 "Dela Gothic One",sans-serif;padding:6px;transform-origin:50% 170%}
+</style>
+<header><div class="wrap"><div><h1>Счёт Flip 7</h1><p id="round"></p></div><div class="fan" id="fan" aria-hidden="true"></div></div></header>
+<style>
+#board button{position:relative;display:block;width:100%;height:82px;border-radius:0;color:var(--ink);text-align:start;padding:0;overflow:hidden;background:color-mix(in srgb,var(--c) 42%,#fff)}
+#board .fill{position:absolute;inset:0 auto 0 0;background:var(--c);transition:width .5s}
+#board .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 92px;gap:12px;align-items:center;height:100%}
+#board b{display:block;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#board small{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now{background:#fff;border-radius:8px;padding:6px 10px;font-weight:700;min-width:48px;text-align:center}
+.now.no{background:none;box-shadow:inset 0 0 0 2px #0c252966;font-weight:500}
+.now.bust{background:var(--ink);color:#fff}
+#board .big{font-size:36px;text-align:end}
+#end{background:var(--deep);padding-block:18px}
+#end .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#end p{margin:0;flex:1 1 220px}#end .big{font-size:26px}
+</style>
+<main><div id="board"></div>
+<section id="end" aria-live="polite"><div class="wrap"><p id="msg"></p><button class="act" id="all">Записать раунд</button><button class="act" id="next">Следующий раунд</button><button class="act" id="again">Ещё партию</button></div></section>
+<style>
+#hist{padding-block:26px}#hist h2{font-size:22px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{padding:0;text-align:center;border-bottom:1px solid #ffffff2e}
+th{font-size:13px;font-weight:500;padding:8px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr>:first-child{width:34px;color:#bfe0e0}
+td button{width:100%;background:none;border-radius:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#save{font-size:14px;color:#cfe6e6;margin:16px 0 0}
+</style>
+<section id="hist" class="wrap"><h2>По раундам</h2><table><thead id="th"></thead><tbody id="tb"></tbody></table>
+<div class="tools"><button class="ghost" id="names">Имена</button><button class="ghost" id="reset">Новая игра</button></div><p id="save">Счёт хранится только в этом браузере.</p></section></main>
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:#fff;width:min(560px,100%);max-width:100%;max-height:94dvh;border-radius:18px;margin:auto}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:18px 18px 0 0}}
+dialog::backdrop{background:#031c20cc}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--c,#ffd23f)}
+.top h2{font-size:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top p{margin:2px 0 0;font-size:14px}.top .big{font-size:38px}
+.in{padding:14px 16px max(16px,env(safe-area-inset-bottom))}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.g.m{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px}
+.g button{height:56px;background:#e9f1f1;font:19px/1 "Dela Gothic One",sans-serif;padding:0;border-radius:8px}
+.g.m button{height:48px;background:#fff;box-shadow:inset 0 0 0 2px #9fb9bb;font-size:16px}
+.g button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}.g button:disabled{opacity:.35}
+#how{min-height:24px;margin:12px 0;font-size:15px}
+label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+input{font-size:16px;height:44px;border:2px solid #9fb9bb;border-radius:8px;padding:0 12px;background:#fff;width:100%}#man{width:110px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dk{background:var(--ink);color:#fff;font-weight:700}
+.lt{background:#e9f1f1;font-weight:500;width:100%;margin-top:10px}
+</style>
+<dialog id="sheet" aria-labelledby="who"><div class="top"><div><h2 id="who"></h2><p id="whr"></p></div><div class="big" id="sum" aria-live="polite"></div></div>
+<div class="in"><div class="g" id="nums" role="group" aria-label="Карты с числами"></div><div class="g m" id="mods" role="group" aria-label="Бонусные карты"></div><p id="how"></p>
+<label for="man">Или впишите очки сразу<input id="man" inputmode="numeric" autocomplete="off" maxlength="3"></label>
+<div class="row"><button class="dk" id="bust">Перебор</button><button class="act" id="ok">Записать</button></div>
+<div class="row"><button class="lt" id="clear">Стереть</button><button class="lt" id="close">Закрыть</button></div></div></dialog>
+<style>
+@media(max-width:600px){#ad{margin:0 0 auto;border-radius:0 0 18px 18px}}
+#al>div{display:grid;grid-template-columns:minmax(0,1fr) 88px 108px;gap:8px;align-items:center;padding:6px 16px;background:color-mix(in srgb,var(--c) 42%,#fff)}
+#al label{display:block;margin:0;padding:10px 0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#al input{text-align:center;font-weight:700;border-color:#0c252966}
+#al button{background:#ffffff99;font-weight:500;padding:0}#al button[aria-pressed=true]{background:var(--ink);color:#fff}
+</style>
+<dialog id="ad" aria-labelledby="ah"><form id="af"><div class="top"><h2 id="ah"></h2></div><div id="al"></div><div class="in"><div class="row"><button type="button" class="dk" id="ano">Отмена</button><button class="act">Записать всех</button></div></div></form></dialog>
+<dialog id="nd" aria-labelledby="nh"><div class="top"><h2 id="nh">Кто играет</h2></div><form class="in" id="nf"><p style="margin:0 0 12px">По порядку за столом, по часовой стрелке.</p><div id="nl"></div><button class="act" style="width:100%">Готово</button></form></dialog>
+<dialog id="rd" aria-labelledby="rh"><div class="top"><h2 id="rh">Начать новую игру?</h2></div><div class="in"><p style="margin:0 0 14px">Все раунды этой партии сотрутся, имена останутся.</p><div class="row"><button class="dk" id="rno">Отмена</button><button class="act" id="ryes">Начать</button></div></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),N=5,GOAL=200,KEY='flip7-score';
+const C=['#ffd23f','#ff8f78','#6fd9b8','#ffa6cf','#94c5ff'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const blank=()=>Array(N).fill(null),empty=()=>({n:[],m:[],x:false,bust:false,man:null});
+let S={names:C.map(()=>''),first:0,rounds:[blank()]},D=null,at=null;
+const add=a=>a.reduce((s,v)=>s+v,0);
+const pts=e=>!e||e.bust?0:e.man!=null?e.man:add(e.n)*(e.x?2:1)+add(e.m)+(e.n.length===7?15:0);
+const nm=p=>S.names[p]||'Игрок '+(p+1);
+const total=p=>add(S.rounds.map(r=>pts(r[p])));
+const valid=s=>s&&Array.isArray(s.names)&&Array.isArray(s.rounds)&&s.rounds.length>0;
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('save').textContent='Браузер не даёт сохранить счёт: он пропадёт, если закрыть страницу.'}};
+
+function render(){
+  const last=S.rounds.length-1,cur=S.rounds[last],T=C.map((_,p)=>total(p)),top=Math.max(...T);
+  const left=cur.filter(e=>!e).length,lead=T.filter(v=>v===top).length,won=!left&&top>=GOAL&&lead===1;
+  const deal=(S.first+last)%N,foc=document.activeElement?.id;
+  $('round').textContent=`Раунд ${last+1}, сдаёт ${nm(deal)}`;
+  $('board').innerHTML=C.map((c,p)=>{
+    const e=cur[p],k=!e?'no':e.bust?'bust':'',t=!e?'Ввести':e.bust?'Перебор':'+'+pts(e);
+    const sub=T[p]>=GOAL?(won&&T[p]===top?'Победа':'200 есть'):`до 200: ${GOAL-T[p]}`;
+    return `<button id="p${p}" data-p="${p}" style="--c:${c}"><span class="fill" style="width:${Math.min(100,T[p]/GOAL*100)}%"></span><span class="wrap"><span><b>${esc(nm(p))}</b><small>${sub}${top>0&&T[p]===top&&!won?', лидер':''}</small></span><span class="now ${k}">${t}</span><span class="big">${T[p]}</span></span></button>`}).join('');
+  $('msg').className=won?'big':'';
+  $('msg').textContent=won?`Победа: ${nm(T.indexOf(top))}, ${top}`:left?(left===N?'Впишите очки всех сразу или коснитесь игрока, чтобы посчитать по картам.':`Осталось записать: ${cur.map((e,p)=>e?0:nm(p)).filter(Boolean).join(', ')}`):top>=GOAL?`Ничья на ${top}. Играйте ещё раунд.`:'Раунд записан.';
+  $('all').hidden=!left;$('next').hidden=!!left||won;$('again').hidden=!won;
+  $('th').innerHTML='<tr><th scope="col">№</th>'+C.map((c,p)=>`<th scope="col" style="color:${c}">${esc(nm(p))}</th>`).join('')+'</tr>';
+  $('tb').innerHTML=S.rounds.map((r,i)=>`<tr><td>${i+1}</td>`+r.map((e,p)=>`<td><button id="c${i}-${p}" data-r="${i}" data-p="${p}" aria-label="Раунд ${i+1}, ${esc(nm(p))}: ${e?pts(e):'не записано'}">${!e?'·':e.bust?'✕':pts(e)}</button></td>`).join('')+'</tr>').reverse().join('');
+  if(foc&&/^[pc]\d/.test(foc))$(foc)?.focus({preventScroll:true});
+}
+function commit(){local();render()}
+
+function open(r,p){
+  at={r,p};D=structuredClone(S.rounds[r][p]||empty());
+  $('sheet').style.setProperty('--c',C[p]);$('who').textContent=nm(p);$('whr').textContent='Раунд '+(r+1);
+  $('man').value=D.man??'';$('clear').disabled=!S.rounds[r][p];draw();if(!$('sheet').open)$('sheet').showModal();
+}
+function draw(){
+  const full=D.n.length===7;
+  for(const b of $('nums').children){const on=D.n.includes(+b.dataset.v);b.setAttribute('aria-pressed',on);b.disabled=full&&!on}
+  for(const b of $('mods').children)b.setAttribute('aria-pressed',b.dataset.v==='x'?D.x:D.m.includes(+b.dataset.v));
+  $('sum').textContent=pts(D);
+  const s=add(D.n),m=add(D.m);
+  $('how').textContent=D.bust?'Записан перебор: 0 очков.':D.man!=null?'Очки вписаны вручную.':!D.n.length&&!m&&!D.x?'Отметьте карты игрока.':`Числа ${s}${D.x?' × 2':''}${m?` + бонусы ${m}`:''}${full?' + 15 за семь карт':''}`;
+}
+function put(e){const r=S.rounds[at.r];if(r){r[at.p]=e;commit()}$('sheet').close()}
+
+$('fan').innerHTML=[1,2,3,4,5,6,7].map((v,i)=>`<i style="transform:rotate(${(i-3)*11}deg);${i===6?'background:#ff5a3c':''}">${v}</i>`).join('');
+$('nums').innerHTML=Array.from({length:13},(_,v)=>`<button data-v="${v}">${v}</button>`).join('');
+$('mods').innerHTML=[2,4,6,8,10].map(v=>`<button data-v="${v}">+${v}</button>`).join('')+'<button data-v="x">×2</button>';
+$('board').onclick=e=>{const b=e.target.closest('button');if(b)open(S.rounds.length-1,+b.dataset.p)};
+$('tb').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.r,+b.dataset.p)};
+const flip=(a,v)=>a.includes(v)?a.filter(q=>q!==v):[...a,v];
+$('sheet').addEventListener('click',e=>{const b=e.target.closest('.g button');if(!b)return;
+  D.bust=false;D.man=null;$('man').value='';const v=b.dataset.v;
+  if(v==='x')D.x=!D.x;else if(b.parentNode.id==='nums')D.n=flip(D.n,+v);else D.m=flip(D.m,+v);draw()});
+$('man').oninput=e=>{const v=e.target.value.replace(/\D/g,'');e.target.value=v;D=empty();D.man=v===''?null:+v;draw()};
+$('man').onkeydown=e=>{if(e.key==='Enter')$('ok').click()};
+$('ok').onclick=()=>put(D);
+$('bust').onclick=()=>put({...empty(),bust:true});
+$('clear').onclick=()=>put(null);
+$('close').onclick=()=>$('sheet').close();
+$('sheet').onclose=()=>{at=D=null};
+let R=null;
+const vals=()=>C.map((_,p)=>({v:$('a'+p).value,b:$('b'+p).getAttribute('aria-pressed')==='true'}));
+function openAll(r){
+  R=r;const d=S.rounds[r].map(e=>({v:e&&!e.bust?String(pts(e)):'',b:!!e?.bust}));
+  $('ah').textContent='Раунд '+(r+1);
+  $('al').innerHTML=C.map((c,p)=>`<div style="--c:${c}"><label for="a${p}">${esc(nm(p))}</label><input id="a${p}" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Очки" value="${esc(d[p].v)}"><button type="button" id="b${p}" aria-pressed="${!!d[p].b}" aria-label="Перебор, ${esc(nm(p))}">Перебор</button></div>`).join('');
+  if(!$('ad').open)$('ad').showModal();
+}
+$('all').onclick=()=>openAll(S.rounds.length-1);
+$('al').oninput=e=>{const i=e.target;i.value=i.value.replace(/\D/g,'');if(i.value)$('b'+i.id[1]).setAttribute('aria-pressed',false)};
+$('al').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);if(on)$('a'+b.id[1]).value=''};
+$('ano').onclick=()=>$('ad').close();
+$('ad').onclose=()=>{R=null};
+$('af').onsubmit=e=>{e.preventDefault();const r=S.rounds[R];
+  if(r){vals().forEach(({v,b},p)=>{const o=r[p];r[p]=b?{...empty(),bust:true}:v===''?null:o&&!o.bust&&pts(o)===+v?o:{...empty(),man:+v}});commit()}
+  $('ad').close()};
+$('next').onclick=()=>{S.rounds.push(blank());commit();scrollTo({top:0})};
+const fresh=()=>{S.first=(S.first+S.rounds.length)%N;S.rounds=[blank()];commit();scrollTo({top:0})};
+$('again').onclick=fresh;
+$('reset').onclick=()=>$('rd').showModal();$('rno').onclick=()=>$('rd').close();$('ryes').onclick=()=>{$('rd').close();fresh()};
+$('names').onclick=()=>{$('nl').innerHTML=C.map((c,p)=>`<label for="n${p}"><span style="flex:none;width:28px;height:36px;border-radius:5px;background:${c}"></span><input id="n${p}" maxlength="16" autocomplete="off" aria-label="Игрок ${p+1}" placeholder="Игрок ${p+1}" value="${esc(S.names[p])}"></label>`).join('');$('nd').showModal()};
+$('nf').onsubmit=e=>{e.preventDefault();S.names=C.map((_,p)=>$('n'+p).value.trim());$('nd').close();commit()};
+
+try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))S=s}catch(e){}
+render();
+}
+</script></body></html>

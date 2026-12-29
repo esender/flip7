@@ -94,11 +94,11 @@ const L={
 ru:{title:'Счёт Flip 7',desc:'Счётчик очков для карточной игры Flip 7 на пятерых.',all:'Записать раунд',next:'Следующий раунд',again:'Ещё партию',hist:'По раундам',names:'Имена',reset:'Новая игра',save:'Счёт хранится только в этом браузере.',nosave:'Браузер не даёт сохранить счёт: он пропадёт, если закрыть страницу.',
 bust:'Перебор',ok:'Записать',clear:'Стереть',close:'Закрыть',cancel:'Отмена',allok:'Записать всех',who:'Кто играет',order:'По порядку за столом, по часовой стрелке.',done:'Готово',newq:'Начать новую игру?',newp:'Все раунды этой партии сотрутся, имена останутся.',start:'Начать',man:'Или впишите очки сразу',nums:'Карты с числами',mods:'Бонусные карты',
 player:n=>`Игрок ${n}`,round:n=>`Раунд ${n}`,deals:(n,p)=>`Раунд ${n}, сдаёт ${p}`,enter:'Ввести',win:'Победа',has:'200 есть',to:n=>`до 200: ${n}`,lead:', лидер',won:(p,n)=>`Победа: ${p}, ${n}`,hint:'Впишите очки всех сразу или коснитесь игрока, чтобы посчитать по картам.',left:p=>`Осталось записать: ${p}`,tie:n=>`Ничья на ${n}. Играйте ещё раунд.`,saved:'Раунд записан.',none:'не записано',
-busted:'Записан перебор: 0 очков.',manual:'Очки вписаны вручную.',mark:'Отметьте карты игрока.',sum:n=>`Числа ${n}`,plus:n=>` + бонусы ${n}`,seven:' + 15 за семь карт',pts:'Очки'},
+busted:'Записан перебор: 0 очков.',manual:'Очки вписаны вручную.',mark:'Отметьте карты игрока.',sum:n=>`Числа ${n}`,plus:n=>` + бонусы ${n}`,seven:' + 15 за семь карт',pts:'Очки',no:'№'},
 en:{title:'Flip 7 Score',desc:'Score keeper for the card game Flip 7, for five players.',all:'Enter round',next:'Next round',again:'Play again',hist:'Rounds',names:'Names',reset:'New game',save:'Scores are stored only in this browser.',nosave:'This browser won’t save the score. It will be lost if you close the page.',
 bust:'Bust',ok:'Save',clear:'Clear',close:'Close',cancel:'Cancel',allok:'Save all',who:'Who’s playing',order:'In seating order, clockwise.',done:'Done',newq:'Start a new game?',newp:'All rounds of this game will be erased. Names stay.',start:'Start',man:'Or type the score',nums:'Number cards',mods:'Bonus cards',
-player:n=>`Player ${n}`,round:n=>`Round ${n}`,deals:(n,p)=>`Round ${n}, ${p} deals`,enter:'Enter',win:'Winner',has:'Reached 200',to:n=>`${n} to 200`,lead:', leading',won:(p,n)=>`${p} wins with ${n}`,hint:'Enter everyone’s score at once, or tap a player to count their cards.',left:p=>`Still to enter: ${p}`,tie:n=>`Tied at ${n}. Play another round.`,saved:'Round saved.',none:'not entered',
-busted:'Bust: 0 points.',manual:'Score typed in.',mark:'Mark the player’s cards.',sum:n=>`Numbers ${n}`,plus:n=>` + bonus ${n}`,seven:' + 15 for seven cards',pts:'Score'}
+player:n=>`Player ${n}`,round:n=>`Round ${n}`,deals:(n,p)=>`Round ${n}, ${p} deals`,enter:'Enter',win:'Winner',has:'Reached 200',to:n=>`${n} to go`,lead:', leading',won:(p,n)=>`${p} wins with ${n}`,hint:'Enter everyone’s score at once, or tap a player to count their cards.',left:p=>`Still to enter: ${p}`,tie:n=>`Tied at ${n}. Play another round.`,saved:'Round saved.',none:'not entered',
+busted:'Bust: 0 points.',manual:'Score typed in.',mark:'Mark the player’s cards.',sum:n=>`Numbers ${n}`,plus:n=>` + bonus ${n}`,seven:' + 15 for seven cards',pts:'Score',no:'#'}
 }[LANG];
 document.documentElement.lang=LANG;document.title=L.title;document.querySelector('meta[name=description]').content=L.desc;
 for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
@@ -126,7 +126,7 @@ function render(){
   $('msg').className=won?'big':'';
   $('msg').textContent=won?L.won(nm(T.indexOf(top)),top):left?(left===N?L.hint:L.left(cur.map((e,p)=>e?0:nm(p)).filter(Boolean).join(', '))):top>=GOAL?L.tie(top):L.saved;
   $('all').hidden=!left;$('next').hidden=!!left||won;$('again').hidden=!won;
-  $('th').innerHTML='<tr><th scope="col">№</th>'+C.map((c,p)=>`<th scope="col" style="color:${c}">${esc(nm(p))}</th>`).join('')+'</tr>';
+  $('th').innerHTML=`<tr><th scope="col">${L.no}</th>`+C.map((c,p)=>`<th scope="col" style="color:${c}">${esc(nm(p))}</th>`).join('')+'</tr>';
   $('tb').innerHTML=S.rounds.map((r,i)=>`<tr><td>${i+1}</td>`+r.map((e,p)=>`<td><button id="c${i}-${p}" data-r="${i}" data-p="${p}" aria-label="${L.round(i+1)}, ${esc(nm(p))}: ${e?pts(e):L.none}">${!e?'·':e.bust?'✕':pts(e)}</button></td>`).join('')+'</tr>').reverse().join('');
   if(foc&&/^[pc]\d/.test(foc))$(foc)?.focus({preventScroll:true});
 }

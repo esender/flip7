@@ -26,7 +26,7 @@ h1{font-size:32px}#round{margin:6px 0 0}
 .fan{position:relative;width:130px;height:112px;flex:none}
 .fan i{position:absolute;left:46px;top:26px;width:46px;height:66px;border-radius:7px;background:#fff;color:var(--ink);box-shadow:-2px 2px 0 #07363d;font:20px/1 "Dela Gothic One",sans-serif;padding:6px;transform-origin:50% 170%}
 </style>
-<header><div class="wrap"><div><h1>Счёт Flip 7</h1><p id="round"></p></div><div class="fan" id="fan" aria-hidden="true"></div></div></header>
+<header><div class="wrap"><div><h1 data-t="title">Счёт Flip 7</h1><p id="round"></p></div><div class="fan" id="fan" aria-hidden="true"></div></div></header>
 <style>
 #board button{position:relative;display:block;width:100%;height:82px;border-radius:0;color:var(--ink);text-align:start;padding:0;overflow:hidden;background:color-mix(in srgb,var(--c) 42%,#fff)}
 #board .fill{position:absolute;inset:0 auto 0 0;background:var(--c);transition:width .5s}
@@ -42,7 +42,7 @@ h1{font-size:32px}#round{margin:6px 0 0}
 #end p{margin:0;flex:1 1 220px}#end .big{font-size:26px}
 </style>
 <main><div id="board"></div>
-<section id="end" aria-live="polite"><div class="wrap"><p id="msg"></p><button class="act" id="all">Записать раунд</button><button class="act" id="next">Следующий раунд</button><button class="act" id="again">Ещё партию</button></div></section>
+<section id="end" aria-live="polite"><div class="wrap"><p id="msg"></p><button class="act" id="all" data-t="all">Записать раунд</button><button class="act" id="next" data-t="next">Следующий раунд</button><button class="act" id="again" data-t="again">Ещё партию</button></div></section>
 <style>
 #hist{padding-block:26px}#hist h2{font-size:22px;margin-bottom:10px}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
@@ -52,8 +52,8 @@ tr>:first-child{width:34px;color:#bfe0e0}
 td button{width:100%;background:none;border-radius:0}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#save{font-size:14px;color:#cfe6e6;margin:16px 0 0}
 </style>
-<section id="hist" class="wrap"><h2>По раундам</h2><table><thead id="th"></thead><tbody id="tb"></tbody></table>
-<div class="tools"><button class="ghost" id="names">Имена</button><button class="ghost" id="reset">Новая игра</button></div><p id="save">Счёт хранится только в этом браузере.</p></section></main>
+<section id="hist" class="wrap"><h2 data-t="hist">По раундам</h2><table><thead id="th"></thead><tbody id="tb"></tbody></table>
+<div class="tools"><button class="ghost" id="names" data-t="names">Имена</button><button class="ghost" id="reset" data-t="reset">Новая игра</button></div><p id="save" data-t="save">Счёт хранится только в этом браузере.</p></section></main>
 <style>
 dialog{border:0;padding:0;color:var(--ink);background:#fff;width:min(560px,100%);max-width:100%;max-height:94dvh;border-radius:18px;margin:auto}
 @media(max-width:600px){dialog{margin:auto 0 0;border-radius:18px 18px 0 0}}
@@ -72,10 +72,10 @@ input{font-size:16px;height:44px;border:2px solid #9fb9bb;border-radius:8px;padd
 .lt{background:#e9f1f1;font-weight:500;width:100%;margin-top:10px}
 </style>
 <dialog id="sheet" aria-labelledby="who"><div class="top"><div><h2 id="who"></h2><p id="whr"></p></div><div class="big" id="sum" aria-live="polite"></div></div>
-<div class="in"><div class="g" id="nums" role="group" aria-label="Карты с числами"></div><div class="g m" id="mods" role="group" aria-label="Бонусные карты"></div><p id="how"></p>
-<label for="man">Или впишите очки сразу<input id="man" inputmode="numeric" autocomplete="off" maxlength="3"></label>
-<div class="row"><button class="dk" id="bust">Перебор</button><button class="act" id="ok">Записать</button></div>
-<div class="row"><button class="lt" id="clear">Стереть</button><button class="lt" id="close">Закрыть</button></div></div></dialog>
+<div class="in"><div class="g" id="nums" role="group" data-a="nums" aria-label="Карты с числами"></div><div class="g m" id="mods" role="group" data-a="mods" aria-label="Бонусные карты"></div><p id="how"></p>
+<label for="man"><span data-t="man">Или впишите очки сразу</span><input id="man" inputmode="numeric" autocomplete="off" maxlength="3"></label>
+<div class="row"><button class="dk" id="bust" data-t="bust">Перебор</button><button class="act" id="ok" data-t="ok">Записать</button></div>
+<div class="row"><button class="lt" id="clear" data-t="clear">Стереть</button><button class="lt" id="close" data-t="close">Закрыть</button></div></div></dialog>
 <style>
 @media(max-width:600px){#ad{margin:0 0 auto;border-radius:0 0 18px 18px}}
 #al>div{display:grid;grid-template-columns:minmax(0,1fr) 88px 108px;gap:8px;align-items:center;padding:6px 16px;background:color-mix(in srgb,var(--c) 42%,#fff)}
@@ -83,44 +83,58 @@ input{font-size:16px;height:44px;border:2px solid #9fb9bb;border-radius:8px;padd
 #al input{text-align:center;font-weight:700;border-color:#0c252966}
 #al button{background:#ffffff99;font-weight:500;padding:0}#al button[aria-pressed=true]{background:var(--ink);color:#fff}
 </style>
-<dialog id="ad" aria-labelledby="ah"><form id="af"><div class="top"><h2 id="ah"></h2></div><div id="al"></div><div class="in"><div class="row"><button type="button" class="dk" id="ano">Отмена</button><button class="act">Записать всех</button></div></div></form></dialog>
-<dialog id="nd" aria-labelledby="nh"><div class="top"><h2 id="nh">Кто играет</h2></div><form class="in" id="nf"><p style="margin:0 0 12px">По порядку за столом, по часовой стрелке.</p><div id="nl"></div><button class="act" style="width:100%">Готово</button></form></dialog>
-<dialog id="rd" aria-labelledby="rh"><div class="top"><h2 id="rh">Начать новую игру?</h2></div><div class="in"><p style="margin:0 0 14px">Все раунды этой партии сотрутся, имена останутся.</p><div class="row"><button class="dk" id="rno">Отмена</button><button class="act" id="ryes">Начать</button></div></div></dialog>
+<dialog id="ad" aria-labelledby="ah"><form id="af"><div class="top"><h2 id="ah"></h2></div><div id="al"></div><div class="in"><div class="row"><button type="button" class="dk" id="ano" data-t="cancel">Отмена</button><button class="act" data-t="allok">Записать всех</button></div></div></form></dialog>
+<dialog id="nd" aria-labelledby="nh"><div class="top"><h2 id="nh" data-t="who">Кто играет</h2></div><form class="in" id="nf"><p style="margin:0 0 12px" data-t="order">По порядку за столом, по часовой стрелке.</p><div id="nl"></div><button class="act" style="width:100%" data-t="done">Готово</button></form></dialog>
+<dialog id="rd" aria-labelledby="rh"><div class="top"><h2 id="rh" data-t="newq">Начать новую игру?</h2></div><div class="in"><p style="margin:0 0 14px" data-t="newp">Все раунды этой партии сотрутся, имена останутся.</p><div class="row"><button class="dk" id="rno" data-t="cancel">Отмена</button><button class="act" id="ryes" data-t="start">Начать</button></div></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),N=5,GOAL=200,KEY='flip7-score';
+const LANG=(navigator.languages||[navigator.language||'']).map(l=>l.slice(0,2).toLowerCase()).find(l=>l==='ru'||l==='en')||'en';
+const L={
+ru:{title:'Счёт Flip 7',desc:'Счётчик очков для карточной игры Flip 7 на пятерых.',all:'Записать раунд',next:'Следующий раунд',again:'Ещё партию',hist:'По раундам',names:'Имена',reset:'Новая игра',save:'Счёт хранится только в этом браузере.',nosave:'Браузер не даёт сохранить счёт: он пропадёт, если закрыть страницу.',
+bust:'Перебор',ok:'Записать',clear:'Стереть',close:'Закрыть',cancel:'Отмена',allok:'Записать всех',who:'Кто играет',order:'По порядку за столом, по часовой стрелке.',done:'Готово',newq:'Начать новую игру?',newp:'Все раунды этой партии сотрутся, имена останутся.',start:'Начать',man:'Или впишите очки сразу',nums:'Карты с числами',mods:'Бонусные карты',
+player:n=>`Игрок ${n}`,round:n=>`Раунд ${n}`,deals:(n,p)=>`Раунд ${n}, сдаёт ${p}`,enter:'Ввести',win:'Победа',has:'200 есть',to:n=>`до 200: ${n}`,lead:', лидер',won:(p,n)=>`Победа: ${p}, ${n}`,hint:'Впишите очки всех сразу или коснитесь игрока, чтобы посчитать по картам.',left:p=>`Осталось записать: ${p}`,tie:n=>`Ничья на ${n}. Играйте ещё раунд.`,saved:'Раунд записан.',none:'не записано',
+busted:'Записан перебор: 0 очков.',manual:'Очки вписаны вручную.',mark:'Отметьте карты игрока.',sum:n=>`Числа ${n}`,plus:n=>` + бонусы ${n}`,seven:' + 15 за семь карт',pts:'Очки'},
+en:{title:'Flip 7 Score',desc:'Score keeper for the card game Flip 7, for five players.',all:'Enter round',next:'Next round',again:'Play again',hist:'Rounds',names:'Names',reset:'New game',save:'Scores are stored only in this browser.',nosave:'This browser won’t save the score. It will be lost if you close the page.',
+bust:'Bust',ok:'Save',clear:'Clear',close:'Close',cancel:'Cancel',allok:'Save all',who:'Who’s playing',order:'In seating order, clockwise.',done:'Done',newq:'Start a new game?',newp:'All rounds of this game will be erased. Names stay.',start:'Start',man:'Or type the score',nums:'Number cards',mods:'Bonus cards',
+player:n=>`Player ${n}`,round:n=>`Round ${n}`,deals:(n,p)=>`Round ${n}, ${p} deals`,enter:'Enter',win:'Winner',has:'Reached 200',to:n=>`${n} to 200`,lead:', leading',won:(p,n)=>`${p} wins with ${n}`,hint:'Enter everyone’s score at once, or tap a player to count their cards.',left:p=>`Still to enter: ${p}`,tie:n=>`Tied at ${n}. Play another round.`,saved:'Round saved.',none:'not entered',
+busted:'Bust: 0 points.',manual:'Score typed in.',mark:'Mark the player’s cards.',sum:n=>`Numbers ${n}`,plus:n=>` + bonus ${n}`,seven:' + 15 for seven cards',pts:'Score'}
+}[LANG];
+document.documentElement.lang=LANG;document.title=L.title;document.querySelector('meta[name=description]').content=L.desc;
+for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
+for(const e of document.querySelectorAll('[data-a]'))e.setAttribute('aria-label',L[e.dataset.a]);
 const C=['#ffd23f','#ff8f78','#6fd9b8','#ffa6cf','#94c5ff'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const blank=()=>Array(N).fill(null),empty=()=>({n:[],m:[],x:false,bust:false,man:null});
 let S={names:C.map(()=>''),first:0,rounds:[blank()]},D=null,at=null;
 const add=a=>a.reduce((s,v)=>s+v,0);
 const pts=e=>!e||e.bust?0:e.man!=null?e.man:add(e.n)*(e.x?2:1)+add(e.m)+(e.n.length===7?15:0);
-const nm=p=>S.names[p]||'Игрок '+(p+1);
+const nm=p=>S.names[p]||L.player(p+1);
 const total=p=>add(S.rounds.map(r=>pts(r[p])));
 const valid=s=>s&&Array.isArray(s.names)&&Array.isArray(s.rounds)&&s.rounds.length>0;
-const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('save').textContent='Браузер не даёт сохранить счёт: он пропадёт, если закрыть страницу.'}};
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('save').textContent=L.nosave}};
 
 function render(){
   const last=S.rounds.length-1,cur=S.rounds[last],T=C.map((_,p)=>total(p)),top=Math.max(...T);
   const left=cur.filter(e=>!e).length,lead=T.filter(v=>v===top).length,won=!left&&top>=GOAL&&lead===1;
   const deal=(S.first+last)%N,foc=document.activeElement?.id;
-  $('round').textContent=`Раунд ${last+1}, сдаёт ${nm(deal)}`;
+  $('round').textContent=L.deals(last+1,nm(deal));
   $('board').innerHTML=C.map((c,p)=>{
-    const e=cur[p],k=!e?'no':e.bust?'bust':'',t=!e?'Ввести':e.bust?'Перебор':'+'+pts(e);
-    const sub=T[p]>=GOAL?(won&&T[p]===top?'Победа':'200 есть'):`до 200: ${GOAL-T[p]}`;
-    return `<button id="p${p}" data-p="${p}" style="--c:${c}"><span class="fill" style="width:${Math.min(100,T[p]/GOAL*100)}%"></span><span class="wrap"><span><b>${esc(nm(p))}</b><small>${sub}${top>0&&T[p]===top&&!won?', лидер':''}</small></span><span class="now ${k}">${t}</span><span class="big">${T[p]}</span></span></button>`}).join('');
+    const e=cur[p],k=!e?'no':e.bust?'bust':'',t=!e?L.enter:e.bust?L.bust:'+'+pts(e);
+    const sub=T[p]>=GOAL?(won&&T[p]===top?L.win:L.has):L.to(GOAL-T[p]);
+    return `<button id="p${p}" data-p="${p}" style="--c:${c}"><span class="fill" style="width:${Math.min(100,T[p]/GOAL*100)}%"></span><span class="wrap"><span><b>${esc(nm(p))}</b><small>${sub}${top>0&&T[p]===top&&!won?L.lead:''}</small></span><span class="now ${k}">${t}</span><span class="big">${T[p]}</span></span></button>`}).join('');
   $('msg').className=won?'big':'';
-  $('msg').textContent=won?`Победа: ${nm(T.indexOf(top))}, ${top}`:left?(left===N?'Впишите очки всех сразу или коснитесь игрока, чтобы посчитать по картам.':`Осталось записать: ${cur.map((e,p)=>e?0:nm(p)).filter(Boolean).join(', ')}`):top>=GOAL?`Ничья на ${top}. Играйте ещё раунд.`:'Раунд записан.';
+  $('msg').textContent=won?L.won(nm(T.indexOf(top)),top):left?(left===N?L.hint:L.left(cur.map((e,p)=>e?0:nm(p)).filter(Boolean).join(', '))):top>=GOAL?L.tie(top):L.saved;
   $('all').hidden=!left;$('next').hidden=!!left||won;$('again').hidden=!won;
   $('th').innerHTML='<tr><th scope="col">№</th>'+C.map((c,p)=>`<th scope="col" style="color:${c}">${esc(nm(p))}</th>`).join('')+'</tr>';
-  $('tb').innerHTML=S.rounds.map((r,i)=>`<tr><td>${i+1}</td>`+r.map((e,p)=>`<td><button id="c${i}-${p}" data-r="${i}" data-p="${p}" aria-label="Раунд ${i+1}, ${esc(nm(p))}: ${e?pts(e):'не записано'}">${!e?'·':e.bust?'✕':pts(e)}</button></td>`).join('')+'</tr>').reverse().join('');
+  $('tb').innerHTML=S.rounds.map((r,i)=>`<tr><td>${i+1}</td>`+r.map((e,p)=>`<td><button id="c${i}-${p}" data-r="${i}" data-p="${p}" aria-label="${L.round(i+1)}, ${esc(nm(p))}: ${e?pts(e):L.none}">${!e?'·':e.bust?'✕':pts(e)}</button></td>`).join('')+'</tr>').reverse().join('');
   if(foc&&/^[pc]\d/.test(foc))$(foc)?.focus({preventScroll:true});
 }
 function commit(){local();render()}
 
 function open(r,p){
   at={r,p};D=structuredClone(S.rounds[r][p]||empty());
-  $('sheet').style.setProperty('--c',C[p]);$('who').textContent=nm(p);$('whr').textContent='Раунд '+(r+1);
+  $('sheet').style.setProperty('--c',C[p]);$('who').textContent=nm(p);$('whr').textContent=L.round(r+1);
   $('man').value=D.man??'';$('clear').disabled=!S.rounds[r][p];draw();if(!$('sheet').open)$('sheet').showModal();
 }
 function draw(){
@@ -129,7 +143,7 @@ function draw(){
   for(const b of $('mods').children)b.setAttribute('aria-pressed',b.dataset.v==='x'?D.x:D.m.includes(+b.dataset.v));
   $('sum').textContent=pts(D);
   const s=add(D.n),m=add(D.m);
-  $('how').textContent=D.bust?'Записан перебор: 0 очков.':D.man!=null?'Очки вписаны вручную.':!D.n.length&&!m&&!D.x?'Отметьте карты игрока.':`Числа ${s}${D.x?' × 2':''}${m?` + бонусы ${m}`:''}${full?' + 15 за семь карт':''}`;
+  $('how').textContent=D.bust?L.busted:D.man!=null?L.manual:!D.n.length&&!m&&!D.x?L.mark:L.sum(s)+(D.x?' × 2':'')+(m?L.plus(m):'')+(full?L.seven:'');
 }
 function put(e){const r=S.rounds[at.r];if(r){r[at.p]=e;commit()}$('sheet').close()}
 
@@ -153,8 +167,8 @@ let R=null;
 const vals=()=>C.map((_,p)=>({v:$('a'+p).value,b:$('b'+p).getAttribute('aria-pressed')==='true'}));
 function openAll(r){
   R=r;const d=S.rounds[r].map(e=>({v:e&&!e.bust?String(pts(e)):'',b:!!e?.bust}));
-  $('ah').textContent='Раунд '+(r+1);
-  $('al').innerHTML=C.map((c,p)=>`<div style="--c:${c}"><label for="a${p}">${esc(nm(p))}</label><input id="a${p}" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Очки" value="${esc(d[p].v)}"><button type="button" id="b${p}" aria-pressed="${!!d[p].b}" aria-label="Перебор, ${esc(nm(p))}">Перебор</button></div>`).join('');
+  $('ah').textContent=L.round(r+1);
+  $('al').innerHTML=C.map((c,p)=>`<div style="--c:${c}"><label for="a${p}">${esc(nm(p))}</label><input id="a${p}" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="${L.pts}" value="${esc(d[p].v)}"><button type="button" id="b${p}" aria-pressed="${!!d[p].b}" aria-label="${L.bust}, ${esc(nm(p))}">${L.bust}</button></div>`).join('');
   if(!$('ad').open)$('ad').showModal();
 }
 $('all').onclick=()=>openAll(S.rounds.length-1);
@@ -169,7 +183,7 @@ $('next').onclick=()=>{S.rounds.push(blank());commit();scrollTo({top:0})};
 const fresh=()=>{S.first=(S.first+S.rounds.length)%N;S.rounds=[blank()];commit();scrollTo({top:0})};
 $('again').onclick=fresh;
 $('reset').onclick=()=>$('rd').showModal();$('rno').onclick=()=>$('rd').close();$('ryes').onclick=()=>{$('rd').close();fresh()};
-$('names').onclick=()=>{$('nl').innerHTML=C.map((c,p)=>`<label for="n${p}"><span style="flex:none;width:28px;height:36px;border-radius:5px;background:${c}"></span><input id="n${p}" maxlength="16" autocomplete="off" aria-label="Игрок ${p+1}" placeholder="Игрок ${p+1}" value="${esc(S.names[p])}"></label>`).join('');$('nd').showModal()};
+$('names').onclick=()=>{$('nl').innerHTML=C.map((c,p)=>`<label for="n${p}"><span style="flex:none;width:28px;height:36px;border-radius:5px;background:${c}"></span><input id="n${p}" maxlength="16" autocomplete="off" aria-label="${L.player(p+1)}" placeholder="${L.player(p+1)}" value="${esc(S.names[p])}"></label>`).join('');$('nd').showModal()};
 $('nf').onsubmit=e=>{e.preventDefault();S.names=C.map((_,p)=>$('n'+p).value.trim());$('nd').close();commit()};
 
 try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))S=s}catch(e){}

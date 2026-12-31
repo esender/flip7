@@ -3,6 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Счёт Flip 7</title>
 <meta name="description" content="Счётчик очков для карточной игры Flip 7 на пятерых.">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://esender.me/terms/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#0b4a52;--deep:#07363d;--ink:#0c2529;--hot:#ff5a3c;--card:#fff}
@@ -50,10 +52,10 @@ th,td{padding:0;text-align:center;border-bottom:1px solid #ffffff2e}
 th{font-size:13px;font-weight:500;padding:8px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 tr>:first-child{width:34px;color:#bfe0e0}
 td button{width:100%;background:none;border-radius:0}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#save{font-size:14px;color:#cfe6e6;margin:16px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#save,#legal{font-size:14px;color:#cfe6e6;margin:16px 0 0}#legal{margin-top:6px}#legal a{color:inherit}
 </style>
 <section id="hist" class="wrap"><h2 data-t="hist">По раундам</h2><table><thead id="th"></thead><tbody id="tb"></tbody></table>
-<div class="tools"><button class="ghost" id="names" data-t="names">Имена</button><button class="ghost" id="reset" data-t="reset">Новая игра</button></div><p id="save" data-t="save">Счёт хранится только в этом браузере.</p></section></main>
+<div class="tools"><button class="ghost" id="names" data-t="names">Имена</button><button class="ghost" id="reset" data-t="reset">Новая игра</button></div><p id="save" data-t="save">Счёт хранится только в этом браузере.</p><p id="legal">© Marat Abdulin. <span data-t="rights">Все права защищены.</span> <a href="https://esender.me/terms/" data-t="terms">Условия использования</a></p></section></main>
 <style>
 dialog{border:0;padding:0;color:var(--ink);background:#fff;width:min(560px,100%);max-width:100%;max-height:94dvh;border-radius:18px;margin:auto}
 @media(max-width:600px){dialog{margin:auto 0 0;border-radius:18px 18px 0 0}}
@@ -91,11 +93,11 @@ input{font-size:16px;height:44px;border:2px solid #9fb9bb;border-radius:8px;padd
 const $=i=>document.getElementById(i),N=5,GOAL=200,KEY='flip7-score';
 const LANG=(navigator.languages||[navigator.language||'']).map(l=>l.slice(0,2).toLowerCase()).find(l=>l==='ru'||l==='en')||'en';
 const L={
-ru:{title:'Счёт Flip 7',desc:'Счётчик очков для карточной игры Flip 7 на пятерых.',all:'Записать раунд',next:'Следующий раунд',again:'Ещё партию',hist:'По раундам',names:'Имена',reset:'Новая игра',save:'Счёт хранится только в этом браузере.',nosave:'Браузер не даёт сохранить счёт: он пропадёт, если закрыть страницу.',
+ru:{title:'Счёт Flip 7',desc:'Счётчик очков для карточной игры Flip 7 на пятерых.',all:'Записать раунд',next:'Следующий раунд',again:'Ещё партию',hist:'По раундам',names:'Имена',reset:'Новая игра',rights:'Все права защищены.',terms:'Условия использования',save:'Счёт хранится только в этом браузере.',nosave:'Браузер не даёт сохранить счёт: он пропадёт, если закрыть страницу.',
 bust:'Перебор',ok:'Записать',clear:'Стереть',close:'Закрыть',cancel:'Отмена',allok:'Записать всех',who:'Кто играет',order:'По порядку за столом, по часовой стрелке.',done:'Готово',newq:'Начать новую игру?',newp:'Все раунды этой партии сотрутся, имена останутся.',start:'Начать',man:'Или впишите очки сразу',nums:'Карты с числами',mods:'Бонусные карты',
 player:n=>`Игрок ${n}`,round:n=>`Раунд ${n}`,deals:(n,p)=>`Раунд ${n}, сдаёт ${p}`,enter:'Ввести',win:'Победа',has:'200 есть',to:n=>`до 200: ${n}`,lead:', лидер',won:(p,n)=>`Победа: ${p}, ${n}`,hint:'Впишите очки всех сразу или коснитесь игрока, чтобы посчитать по картам.',left:p=>`Осталось записать: ${p}`,tie:n=>`Ничья на ${n}. Играйте ещё раунд.`,saved:'Раунд записан.',none:'не записано',
 busted:'Записан перебор: 0 очков.',manual:'Очки вписаны вручную.',mark:'Отметьте карты игрока.',sum:n=>`Числа ${n}`,plus:n=>` + бонусы ${n}`,seven:' + 15 за семь карт',pts:'Очки',no:'№'},
-en:{title:'Flip 7 Score',desc:'Score keeper for the card game Flip 7, for five players.',all:'Enter round',next:'Next round',again:'Play again',hist:'Rounds',names:'Names',reset:'New game',save:'Scores are stored only in this browser.',nosave:'This browser won’t save the score. It will be lost if you close the page.',
+en:{title:'Flip 7 Score',desc:'Score keeper for the card game Flip 7, for five players.',all:'Enter round',next:'Next round',again:'Play again',hist:'Rounds',names:'Names',reset:'New game',rights:'All rights reserved.',terms:'Terms of use',save:'Scores are stored only in this browser.',nosave:'This browser won’t save the score. It will be lost if you close the page.',
 bust:'Bust',ok:'Save',clear:'Clear',close:'Close',cancel:'Cancel',allok:'Save all',who:'Who’s playing',order:'In seating order, clockwise.',done:'Done',newq:'Start a new game?',newp:'All rounds of this game will be erased. Names stay.',start:'Start',man:'Or type the score',nums:'Number cards',mods:'Bonus cards',
 player:n=>`Player ${n}`,round:n=>`Round ${n}`,deals:(n,p)=>`Round ${n}, ${p} deals`,enter:'Enter',win:'Winner',has:'Reached 200',to:n=>`${n} to go`,lead:', leading',won:(p,n)=>`${p} wins with ${n}`,hint:'Enter everyone’s score at once, or tap a player to count their cards.',left:p=>`Still to enter: ${p}`,tie:n=>`Tied at ${n}. Play another round.`,saved:'Round saved.',none:'not entered',
 busted:'Bust: 0 points.',manual:'Score typed in.',mark:'Mark the player’s cards.',sum:n=>`Numbers ${n}`,plus:n=>` + bonus ${n}`,seven:' + 15 for seven cards',pts:'Score',no:'#'}
